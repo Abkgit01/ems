@@ -1,0 +1,59 @@
+<div class="card mb-3">
+  <div class="card-header">
+    <h5 class="mb-0">{{ employee.name }}</h5>
+  </div>
+
+  <div class="card-body">
+    <div class="row align-items-center">
+      <!-- Image column -->
+      <div class="col-4">
+        <img class="img-fluid rounded" [src]="employee.photoPath" alt="{{employee.name}}" />
+      </div>
+
+      <!-- Details column -->
+      <div class="col-8">
+        <div class="row mb-2">
+          <div class="col-6">Gender</div>
+          <div class="col-6">: {{ employee.gender }}</div>
+        </div>
+        <div class="row mb-2">
+          <div class="col-6">Date of Birth</div>
+          <div class="col-6">: {{ employee.dateOfBirth | date:'mediumDate' }}</div>
+        </div>
+        <div class="row mb-2">
+          <div class="col-6">Contact Preference</div>
+          <div class="col-6">: {{ employee.contactPreference }}</div>
+        </div>
+        <div class="row mb-2">
+          <div class="col-6">Phone</div>
+          <div class="col-6">: {{ employee.phoneNumber }}</div>
+        </div>
+        <div class="row mb-2">
+          <div class="col-6">Email</div>
+          <div class="col-6">: {{ employee.email }}</div>
+        </div>
+        <div class="row mb-2" [ngSwitch]="employee.department">
+          <div class="col-6">Department</div>
+          <div class="col-6">: <span *ngSwitchCase="1"> Help Desk </span>
+            <span *ngSwitchCase="2"> HR </span>
+            <span *ngSwitchCase="3"> IT </span>
+            <span *ngSwitchCase="4"> Payroll </span>
+            <span *ngSwitchDefault> N/A </span>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-6">Is Active</div>
+          <div class="col-6">: {{ employee.isActive }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-footer">
+    <button class="btn btn-outline-secondary">
+         <a class="nav-link" [routerLink]="['/list', {id:employee.id}]" queryParamsHandling="preserve">Back to list</a>
+    </button>
+     <button class="btn btn-outline-secondary float-end">
+         <a class="nav-link" (click)="getNextEmployee()">View next employee</a>
+    </button>
+  </div>
+</div>

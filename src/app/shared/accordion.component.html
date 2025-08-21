@@ -1,0 +1,19 @@
+<!-- accordion.component.html -->
+<div class="card mb-3" [class.border-success]="hasJustViewed">
+    <div class="card-header pointerCursor" (click)="isHidden = !isHidden">
+        <h6 class="mb-0 text-uppercase">{{ title }}</h6>
+    </div>
+
+    <!-- Body -->
+    <div class="card-body p-3" [class.d-none]="isHidden">
+        <ng-content select=".myPanelBody"></ng-content>
+    </div>
+
+    <!-- Footer -->
+    <div class="card-footer bg-transparent" [class.d-none]="isHidden">
+  <div class="d-flex flex-wrap gap-2 w-100 mt-2">
+    <ng-content select=".myPanelFooter"></ng-content>
+  </div>
+</div>
+
+</div>

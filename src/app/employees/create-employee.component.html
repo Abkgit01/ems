@@ -1,0 +1,187 @@
+<form #employeeForm="ngForm" (ngSubmit)="saveEmployee(employeeForm)">
+  <div class="card">
+    <div class="card-header bg-primary text-white">
+      <h5 class="mb-0">Create Employee</h5>
+    </div>
+
+    <div class="card-body">
+
+      <!-- Full Name -->
+      <div class="mb-3">
+        <label for="name" class="form-label">Full Name</label>
+        <input required id="name" name="name" [(ngModel)]="employee.name" type="text" class="form-control"
+          #name="ngModel" [class.is-invalid]="name.invalid && (name.touched || name.dirty)"
+          [class.is-valid]="name.valid && (name.touched || name.dirty)" />
+        <div class="invalid-feedback" *ngIf="name.invalid && (name.touched || name.dirty)">
+          Full Name is required
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input id="email" [email]="employee.email!==''" name="email" [(ngModel)]="employee.email" type="email"
+          #email="ngModel" class="form-control"
+          pattern="^[a-zA-Z0-9_.+-]+@(?:(?:[a-zA-Z0-9-]+\.)?[a-zA-Z]+\.)?(btreextech)\.com$"
+          [required]="contactPreference.value=='email'" [class.is-invalid]="email.invalid"
+          [class.is-valid]="email.valid" />
+        <div class="invalid-feedback" *ngIf="email.errors?.['pattern'] &&  email.dirty">
+          Email is invalid
+        </div>
+        <div class="invalid-feedback" *ngIf="email.errors?.['required']">
+          Email is required
+        </div>
+      </div>
+
+      <!-- Phone Number -->
+      <div class="form-group" [class.has-error]="phoneNumber.invalid">
+        <label for="phoneNumber" class="control-label">Phone Number</label>
+
+        <input id="phoneNumber" class="form-control" name="phoneNumber" type="text" [(ngModel)]="employee.phoneNumber"
+          #phoneNumber="ngModel" [required]="contactPreference.value === 'phone'">
+
+        <span class="help-block text-danger" *ngIf="phoneNumber.errors?.['required']">
+          Phone Number is required
+        </span>
+      </div>
+
+
+      <!-- Contact Preference -->
+      <fieldset class="mb-3"
+        [class.has-error]="contactPreference.invalid && (contactPreference.dirty || contactPreference.touched)">
+        <legend class="col-form-label pt-0">Contact Preference</legend>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" id="contactEmail" name="contactPreference"
+            #contactPreference="ngModel" [(ngModel)]="employee.contactPreference" value="email" />
+          <label class="form-check-label" for="contactEmail">Email</label>
+        </div>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" id="contactPhone" name="contactPreference"
+            #contactPreference="ngModel" [(ngModel)]="employee.contactPreference" value="phone" />
+          <label class="form-check-label" for="contactPhone">Phone</label>
+        </div>
+        <div>
+          <span class="help-block text-danger"
+            *ngIf="contactPreference.invalid && (contactPreference.dirty || contactPreference.touched)">
+            Contact Preference
+          </span>
+        </div>
+      </fieldset>
+
+      <!-- Gender -->
+      <fieldset class="mb-3" [class.has-error]="gender.invalid && (gender.dirty || gender.touched)">
+        <legend class="col-form-label pt-0">Gender</legend>
+        <div class="form-check form-check-inline">
+          <input #gender="ngModel" class="form-check-input" type="radio" id="genderMale" name="gender"
+            [(ngModel)]="employee.gender" value="male" required="" />
+          <label class="form-check-label" for="genderMale">Male</label>
+        </div>
+        <div class="form-check form-check-inline">
+          <input #gender="ngModel" class="form-check-input" type="radio" id="genderFemale" name="gender"
+            [(ngModel)]="employee.gender" value="female" required />
+          <label class="form-check-label" for="genderFemale">Female</label>
+        </div>
+        <span class="help-block text-danger" *ngIf="gender.invalid && (gender.dirty || gender.touched)">
+          Gender is required
+        </span>
+      </fieldset>
+
+      <fieldset>
+        <div class="mb-3 mt-2 form-check">
+          <input class="form-check-input" type="checkbox" id="isActive" name="isActive"
+            [(ngModel)]="employee.isActive" />
+          <label class="form-check-label" for="isActive">Is Active</label>
+        </div>
+      </fieldset>
+
+      <!-- Department -->
+      <div class="mb-3" [class.has-error]="department.invalid && department.errors?.['defaultSelected']">
+        <label for="department" class="form-label control-label">Department</label>
+        <select id="department" name="department" class="form-control" [(ngModel)]="employee.department"
+          #department="ngModel" appSelectValidator="select">
+          <option value="select">Select Department</option>
+          <option *ngFor="let dept of departments" [value]="dept.id">
+            {{ dept.name }}
+          </option>
+        </select>
+        <span class="help-block text-danger" *ngIf="department.touched && department.errors?.['defaultSelected']">
+          department is required
+        </span>
+      </div>
+
+      <!-- Date of Birth -->
+      <div class="mb-3">
+        <label for="dateOfBirth" class="form-label">Date of Birth</label>
+        <input type="text" id="dateOfBirth" name="dateOfBirth" class="form-control"
+          placeholder="Select your date of birth" [bsConfig]="datePickerConfig" bsDatepicker
+          [(ngModel)]="employee.dateOfBirth" />
+      </div>
+
+      <!-- Photo Path -->
+      <div class="mb-3">
+        <label for="photoPath" class="form-label">Photo Path</label>
+        <input type="text" id="photoPath" name="photoPath" class="form-control" [(ngModel)]="employee.photoPath" />
+      </div>
+
+      <!-- Photo Preview -->
+      <div class="mb-3" *ngIf="previewPhoto && employee.photoPath !=='' && employee.photoPath !==null">
+        <img [src]="employee.photoPath" height="200" width="200" class="img-fluid" alt="Photo preview" />
+      </div>
+
+      <!-- Toggle Preview Button -->
+      <div class="mb-3"  *ngIf="employee.photoPath !=='' && employee.photoPath !==null">
+        <button type="button" (click)="togglePhotoPreview()" class="btn btn-primary">
+          {{ previewPhoto ? 'Hide' : 'Show' }} Preview
+        </button>
+      </div>
+
+      <!-- The passwords field is just a learning process -->
+
+      <div *ngIf="false">
+        <div ngModelGroup="passwordGroup" ngModelGroup="passwordGroup" #passwordGroup="ngModelGroup"
+          appConfirmEqualValidator [class.has-error]="passwordGroup.errors?.['notEqual'] && confirmPassword.touched">
+
+          <!-- Password -->
+          <div class="form-group mb-3" [class.has-error]="password.invalid && (password.dirty || password.touched)">
+            <input id="password" name="password" type="password" class="form-control control-label"
+              [(ngModel)]="employee.password" #password="ngModel" required
+              [class.is-invalid]="password.invalid && (password.dirty || password.touched)"
+              [class.is-valid]="password.valid && (password.dirty || password.touched)">
+            <div class="invalid-feedback" *ngIf="password.errors?.['required']">
+              Password is required
+            </div>
+          </div>
+
+          <!-- Confirm Password -->
+          <div class="form-group mb-3"
+            [class.has-error]="(confirmPassword.invalid || passwordGroup.errors?.['notEqual']) && (confirmPassword.dirty || confirmPassword.touched)">
+            <label for="confirmPassword" class="form-label control-label">Confirm Password</label>
+            <input id="confirmPassword" name="confirmPassword" type="password" class="form-control"
+              [(ngModel)]="employee.confirmPassword" #confirmPassword="ngModel" required
+              [class.is-invalid]="(confirmPassword.invalid || passwordGroup.errors?.['notEqual']) && (confirmPassword.dirty || confirmPassword.touched)"
+              [class.is-valid]="confirmPassword.valid && (confirmPassword.dirty || confirmPassword.touched)">
+            <div class="invalid-feedback" *ngIf="confirmPassword.errors?.['required']">
+              Confirm Password is required
+            </div>
+            <div class="invalid-feedback"
+              *ngIf="(confirmPassword.touched || confirmPassword.dirty) && passwordGroup.errors?.['notEqual'] && !confirmPassword.errors?.['required']">
+              Passwords do not matchs
+            </div>
+          </div>
+
+
+        </div>
+      </div>
+
+    </div>
+
+
+
+    <!-- Card Footer -->
+    <div class="card-footer text-end">
+      <button type="submit" class="btn btn-primary" [disabled]="employeeForm.invalid">
+        Save
+      </button>
+    </div>
+  </div>
+</form>
